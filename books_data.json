@@ -1,0 +1,276 @@
+[
+{
+  "model": "shop.category",
+  "pk": 2,
+  "fields": {
+    "name": "Fantasy"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 3,
+  "fields": {
+    "name": "Adventure"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 4,
+  "fields": {
+    "name": "Crime"
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 5,
+  "fields": {
+    "name": "History"
+  }
+},
+{
+  "model": "shop.author",
+  "pk": 2,
+  "fields": {
+    "first_name": "Joanne",
+    "last_name": "Rowling",
+    "description": ""
+  }
+},
+{
+  "model": "shop.author",
+  "pk": 3,
+  "fields": {
+    "first_name": "Herman",
+    "last_name": "Melville",
+    "description": ""
+  }
+},
+{
+  "model": "shop.author",
+  "pk": 4,
+  "fields": {
+    "first_name": "Daniel",
+    "last_name": "Defoe",
+    "description": ""
+  }
+},
+{
+  "model": "shop.author",
+  "pk": 5,
+  "fields": {
+    "first_name": "Alexandre",
+    "last_name": "Dumas",
+    "description": ""
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 2,
+  "fields": {
+    "title": "Harry Potter and the Philosopher's Stone",
+    "category": 2,
+    "price": "7.16",
+    "description": "Harry Potter has never even heard of Hogwarts when the letters start dropping on the doormat at number four, Privet Drive. Addressed in green ink on yellowish parchment with a purple seal, they are swiftly confiscated by his grisly aunt and uncle. Then, on Harry's eleventh birthday, a great beetle-eyed giant of a man called Rubeus Hagrid bursts in with some astonishing news: Harry Potter is a wizard, and he has a place at Hogwarts School of Witchcraft and Wizardry. An incredible adventure is about to begin.\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's first adventure alongside his friends, Ron and Hermione, will whisk you away to Hogwarts, an enchanted, turreted castle filled with disappearing staircases, pearly-white ghosts and magical paintings that flit from frame to frame. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, as well as refreshed bonus material including fun facts exploring the origins of names such as Albus Dumbledore, Hedwig and other favourite characters. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Philosopherts_Stone.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T20:03:00.354Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 3,
+  "fields": {
+    "title": "Harry Potter and the Chamber of Secrets",
+    "category": 2,
+    "price": "7.58",
+    "description": "Harry Potter's summer has included the worst birthday ever, doomy warnings from a house-elf called Dobby and rescue from the Dursleys by his friend Ron Weasley in a magical flying car! Back at Hogwarts School of Witchcraft and Wizardry for his second year, Harry hears strange whispers echo through empty corridors – and then the attacks start. Students are found as though turned to stone … Dobby's sinister predictions seem to be coming true.\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's second adventure alongside his friends, Ron and Hermione, invites you to explore even more of the wizarding world; from the waving, walloping branches of the Whomping Willow to the thrills of a rain-streaked Quidditch pitch. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, plus refreshed bonus material, allowing readers to learn about wand woods and get to know the many members of the Weasley family. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Chamber_of_Secrets.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T20:08:10.273Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 4,
+  "fields": {
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "category": 2,
+    "price": "7.32",
+    "description": "When the Knight Bus crashes through the darkness and screeches to a halt in front of him, it's the start of another far from ordinary year at Hogwarts for Harry Potter. Sirius Black, escaped mass-murderer and follower of Lord Voldemort, is on the run – and they say he is coming after Harry. In his first ever Divination class, Professor Trelawney sees an omen of death in Harry's tea leaves … But perhaps most terrifying of all are the Dementors patrolling the school grounds, with their soul-sucking Kiss …\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's third adventure alongside his friends, Ron and Hermione, invites you to explore even more of the wizarding world; from the secret passages of Hogwarts castle to the snowy lanes of Hogsmeade. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, plus refreshed bonus material, allowing readers to learn about famous witches and wizards and find out more about the Patronus Charm. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Prisoner_of_Azkaban.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T20:09:15.112Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 5,
+  "fields": {
+    "title": "Harry Potter and the Goblet of Fire",
+    "category": 2,
+    "price": "7.56",
+    "description": "The Triwizard Tournament is to be held at Hogwarts. Only wizards who are over seventeen are allowed to enter – but that doesn't stop Harry dreaming that he will win the competition. Then at Hallowe'en, when the Goblet of Fire makes its selection, Harry is amazed to find his name is one of those that the magical cup picks out. He will face death-defying tasks, dragons and Dark wizards, but with the help of his best friends, Ron and Hermione, he might just make it through – alive!\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's fourth adventure invites you to explore even more of the wizarding world; from the foggy, frozen depths of the Great Lake to the silvery secrets of the Pensieve. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, plus refreshed bonus material, allowing readers to learn more about the different breeds of dragon. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Goblet_of_Fire.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T20:10:31.453Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 6,
+  "fields": {
+    "title": "Harry Potter and the Order of the Phoenix",
+    "category": 2,
+    "price": "8.26",
+    "description": "Dark times have come to Hogwarts. After the Dementors' attack on his cousin Dudley, Harry Potter knows that Voldemort will stop at nothing to find him. There are many who deny the Dark Lord's return, but Harry is not alone: a secret order gathers at Grimmauld Place to fight against the Dark forces. Harry must allow Professor Snape to teach him how to protect himself from Voldemort's savage assaults on his mind. But they are growing stronger by the day and Harry is running out of time …\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's fifth adventure alongside his friends, Ron and Hermione, invites you to explore even more of the wizarding world; from the sickly-sweet, kitten-clad walls of Professor Umbridge's office to the unplottable recesses of the Room of Requirement. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, plus refreshed bonus material, including ten essential spells for any witch or wizard learning the art of self-defence. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Order_of_Phoenix.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T23:47:28.275Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 7,
+  "fields": {
+    "title": "Harry Potter and the Half-Blood Prince",
+    "category": 2,
+    "price": "8.42",
+    "description": "When Dumbledore arrives at Privet Drive one summer night to collect Harry Potter, his wand hand is blackened and shrivelled, but he does not reveal why. Secrets and suspicion are spreading through the wizarding world, and Hogwarts itself is not safe. Harry is convinced that Malfoy bears the Dark Mark: there is a Death Eater amongst them. Harry will need powerful magic and true friends as he explores Voldemort's darkest secrets, and Dumbledore prepares him to face his destiny …\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's sixth adventure alongside his friends, Ron and Hermione, invites you to explore even more of the wizarding world; from the comforting cosiness of The Burrow to the brutal squalor of the Gaunt house. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, plus refreshed bonus material, including a quiz to see how much you really know about the Dark Arts. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Half-Blood_Prince.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T23:48:45.816Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 8,
+  "fields": {
+    "title": "Harry Potter and the Deathly Hallows",
+    "category": 2,
+    "price": "8.46",
+    "description": "As he climbs into the sidecar of Hagrid's motorbike and takes to the skies, leaving Privet Drive for the last time, Harry Potter knows that Lord Voldemort and the Death Eaters are not far behind. The protective charm that has kept Harry safe until now is broken, but he cannot keep hiding. The Dark Lord is breathing fear into everything Harry loves, and to stop him Harry will have to find and destroy the remaining Horcruxes. The final battle must begin – Harry must stand and face his enemy.\r\n\r\nJ.K. Rowling's enduringly popular Harry Potter books continue to captivate new generations of readers. Harry's seventh adventure alongside his friends, Ron and Hermione, invites you to explore even more of the wizarding world; from the tombstones of Godric's Hollow to the sweeping grandeur of Malfoy Manor. This gorgeous paperback edition features a spectacular cover by award-winning artist Jonny Duddle, plus refreshed bonus material, including Albus Dumbledore's thoughts on a certain unbeatable wand made of elder. Get ready for the magical journey of a lifetime!",
+    "publication_year": 2014,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/Deathly_Hallows.jpg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-11T23:50:17.191Z",
+    "authors": [
+      2
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 9,
+  "fields": {
+    "title": "Moby-Dick",
+    "category": 3,
+    "price": "10.26",
+    "description": "The novel is a detailed narrative of a vengeful sea captain's obsessive quest to hunt down a giant white sperm whale that bit off his leg. The captain's relentless pursuit, despite the warnings and concerns of his crew, leads them on a dangerous journey across the seas. The story is a complex exploration of good and evil, obsession, and the nature of reality, filled with rich descriptions of whaling and the sea.",
+    "publication_year": 1851,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/4zdrnqgrbobtunihoxvad8kxotot.jpeg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-12T00:20:19.801Z",
+    "authors": [
+      3
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 10,
+  "fields": {
+    "title": "Robinson Crusoe",
+    "category": 3,
+    "price": "9.74",
+    "description": "The book is a classic adventure novel about a man who spends 28 years on a remote tropical island near Trinidad, encountering cannibals, captives, and mutineers before being rescued. The story is noted for its realistic portrayal of the protagonist's physical and psychological development and for its detailed depiction of his attempts to create a life for himself in the wilderness. The novel has been interpreted as an allegory for the development of civilization, as well as a critique of European colonialism.",
+    "publication_year": 2008,
+    "dimensions": "198 x 134 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/ij1x6kndd15t1qe7yj2sxtrcmbne.jpeg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-12T00:25:07.473Z",
+    "authors": [
+      4
+    ]
+  }
+},
+{
+  "model": "shop.book",
+  "pk": 11,
+  "fields": {
+    "title": "The Count of Monte Cristo",
+    "category": 4,
+    "price": "12.34",
+    "description": "A young sailor, unjustly accused of treason, is imprisoned without trial in a grim fortress. After a daring escape, he uncovers a hidden treasure and transforms himself into the mysterious and wealthy Count of Monte Cristo. He then sets out to exact revenge on those who wronged him, using his newfound power and influence. Throughout his journey, he grapples with questions about justice, vengeance, and whether ultimate power can ultimately corrupt.",
+    "publication_year": 2013,
+    "dimensions": "198 x 129 mm",
+    "materials": "Paperback",
+    "image1": "books/2025/09/y3jljqrbxdlip0nrw52dbn7fbtcz.jpeg",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "created_at": "2025-09-12T00:28:03.005Z",
+    "authors": [
+      5
+    ]
+  }
+}
+]

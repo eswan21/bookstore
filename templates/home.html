@@ -18,7 +18,9 @@
                     <div class="col-sm-5">
                         <div class="general-img-wrap">
                             {% if book.image1 %}
-                                <img src="{{ book.image1.url }}" alt="{{ book.title }}" class="img-shadow general-thumbnail-img" />
+                                <img src="{{ book.image1.url }}" alt="{{ book.title }}"/>
+                            {% else %}
+                                <img src="{% static 'img/placeholder-book.png' %}" alt="{{ book.title }}"/>
                             {% endif %}
                         </div>
                     </div>
@@ -72,7 +74,9 @@
                 <div class="general-thumb-wrap">
                     <div class="thumbnail general-thumbnail">
                         {% if book.image1 %}
-                                <img src="{{ book.image1.url }}" alt="{{ book.title }}" class="img-shadow general-thumbnail-img" />
+                            <img src="{{ book.image1.url }}" alt="{{ book.title }}"/>
+                        {% else %}
+                            <img src="{% static 'img/placeholder-book.png' %}" alt="{{ book.title }}"/>
                         {% endif %}
                         <div class="thumb-hover">
                             <div class="general-thumb-link-wrap">
