@@ -75,9 +75,9 @@
                 <div class="general-thumb-wrap">
                     <div class="thumbnail general-thumbnail">
                         {% if book.image1 %}
-                            <img src="{{ book.image1.url }}" alt="{{ book.title }}"/>
+                            <img src="{{ book.image1.url }}" alt="{{ book.title }}" class="img-shadow general-thumbnail-img"/>
                         {% else %}
-                            <img src="{% static 'img/placeholder-book.png' %}" alt="{{ book.title }}"/>
+                            <img src="{% static 'img/placeholder-book.png' %}" alt="{{ book.title }}" class="img-shadow general-thumbnail-img"/>
                         {% endif %}
                         <div class="thumb-hover">
                             <div class="general-thumb-link-wrap">
