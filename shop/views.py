@@ -15,9 +15,10 @@ from django.core.paginator import Paginator
 from django.db.models import Count
 from .models import Book, Category, Order, OrderItem, Payment, Coupon, Address
 from .forms import ReviewForm, CheckoutAddressForm, CheckoutDeliveryForm, CheckoutPaymentForm, AddressBillingForm, AddressShippingForm
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from .emails import send_order_confirmation_email
 from django.template.loader import render_to_string
+from users.forms import email_in_use
 
 
 SORT_MAP = {
@@ -1009,20 +1010,36 @@ def settings_profile_save(request):
     return redirect(f"{reverse('settings_page')}?tab=profile")
 
 @login_required
+@require_POST
 def settings_email_save(request):
-    email = (request.POST.get("email") or "").strip()
+    email = (request.POST.get("email") or "").strip().lower()
+    privacy_url = f"{reverse('settings_page')}?tab=privacy"
 
     try:
         validate_email(email)
+        if len(email) > 150:
+            raise ValidationError("Email is too long.")
     except ValidationError:
         messages.error(request, "Enter a valid email.")
-        return redirect(f"{reverse('settings_page')}?tab=privacy")
+        return redirect(privacy_url)
 
-    request.user.email = email
-    request.user.save(update_fields=["email"])
+    if email_in_use(email, exclude_user=request.user.pk):
+        messages.error(request, "This email is already registered.")
+        return redirect(privacy_url)
+
+    try:
+        with transaction.atomic():
+            request.user.email = email
+            request.user.username = email
+            request.user.save(update_fields=["email", "username"])
+    except IntegrityError:
+        if not email_in_use(email, exclude_user=request.user.pk):
+            raise
+        messages.error(request, "This email is already registered.")
+        return redirect(privacy_url)
 
     messages.success(request, "Email updated.")
-    return redirect(f"{reverse('settings_page')}?tab=privacy")
+    return redirect(privacy_url)
 
 def settings_password_save(request):
     old_password = request.POST.get("old_password") or ""

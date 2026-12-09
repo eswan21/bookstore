@@ -120,6 +120,8 @@ DATABASES = {
 
 
 # PASSWORD VALIDATION
+PASSWORD_RESET_TIMEOUT = 600
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
