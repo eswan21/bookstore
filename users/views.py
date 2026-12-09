@@ -7,6 +7,7 @@ from django.db import IntegrityError, transaction
 from django.urls import reverse
 from django.utils.crypto import get_random_string
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
 from .emails import send_temporary_password_email
 from .forms import EmailSignupForm, email_in_use
@@ -61,6 +62,7 @@ def log_in(request):
         })
     return render(request, "login.html", {"next": next_url})
 
+@require_POST
 def log_out(request):
     logout(request)
     return redirect("home")

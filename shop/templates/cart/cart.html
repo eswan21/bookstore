@@ -4,7 +4,7 @@
 {% block title %}Cart - Bookstore{% endblock %}
 
 {% block content %}
-    <a href="{{ request.session.cart_next|default:'/' }}"
+    <a href="{% url 'catalog' %}"
         aria-label="Close"
         class="close general-cart-close">
         <span aria-hidden="true">&times;</span>
@@ -23,7 +23,6 @@
         <div class="general-cart-item divider-lg-bottom">
             <form method="post" action="{% url 'delete_book_from_cart' item.book.id %}"style="display:inline;">
                 {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
                 <button type="submit" aria-label="Close" class="close general-cart-close">
                     <span aria-hidden="true">&times;</span></button>
             </form>
@@ -121,7 +120,6 @@
                 <td>
                     <form method="post" action="{% url 'delete_book_from_cart' item.book.id %}"style="display:inline;">
                         {% csrf_token %}
-                        <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
                         <button type="submit" aria-label="Close" class="close general-cart-close">
                             <span aria-hidden="true">&times;</span></button>
                     </form>

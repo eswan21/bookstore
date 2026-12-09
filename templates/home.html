@@ -80,10 +80,11 @@
                             <img src="{% static 'img/placeholder-book.png' %}" alt="{{ book.title }}" class="img-shadow general-thumbnail-img"/>
                         {% endif %}
                         <div class="thumb-hover">
-                            <div class="general-thumb-link-wrap">
-                                <a href="{% url 'book_detail' book.id %}" class="thumb-hover-link"><i aria-hidden="true" class="fa fa-eye thumb-icon mt-10"></i></a>
-                                <a href="{% url 'add_book_to_cart' book.id %}" class="thumb-hover-link js-add-to-cart"><i class="fa fa-shopping-cart thumb-icon mt-10"></i></a>
-                            </div>
+                            <form method="post" action="{% url 'add_book_to_cart' book.id %}" class="general-thumb-link-wrap js-add-to-cart">
+                                {% csrf_token %}
+                                <a href="{% url 'book_detail' book.id %}" class="thumb-hover-link"><i aria-hidden="true" class="fa fa-eye thumb-icon"></i></a>
+                                <button type="submit" class="thumb-hover-link" aria-label="Add to cart"><i class="fa fa-shopping-cart thumb-icon" aria-hidden="true"></i></button>
+                            </form>
                         </div>
                     </div>
                 </div>
