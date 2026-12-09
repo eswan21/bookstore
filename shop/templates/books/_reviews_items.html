@@ -6,7 +6,7 @@
                         class="img-circle logo-size inlide-block pull-left" />
                 {% else %}
                     <div class="default-avatar inlide-block pull-left img-circle logo-size">
-                        {{ review.user.first_name|default:review.user.username|first|upper }}
+                        {{ review.user.first_name|default:"Reader"|first|upper }}
                     </div>
                 {% endif %}
                 <div class="ml-70">
@@ -14,7 +14,7 @@
                         <div class="general-message-date hidden-xs">{{ review.created_at|date:"d/m/y" }}</div>
                         <div class="max-240">
                             <div class="general-message-verified">Verified Reviewer</div>
-                            <div class="general-message-name">{{ review.user.get_full_name|default:review.user.username }}</div>
+                            <div class="general-message-name">{{ review.user.get_full_name|default:"Reader" }}</div>
                         </div>
                     </div>
                     <div class="mb-15">

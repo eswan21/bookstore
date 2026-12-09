@@ -7,7 +7,6 @@ from django.urls import reverse
 from django.utils import timezone
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
-from urllib.parse import urlencode
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST, require_GET
 from django.shortcuts import render, get_object_or_404, redirect
@@ -15,9 +14,10 @@ from django.core.paginator import Paginator
 from django.db.models import Count
 from .models import Book, Category, Order, OrderItem, Payment, Coupon, Address
 from .forms import ReviewForm, CheckoutAddressForm, CheckoutDeliveryForm, CheckoutPaymentForm, AddressBillingForm, AddressShippingForm
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from .emails import send_order_confirmation_email
 from django.template.loader import render_to_string
+from users.forms import email_in_use
 
 
 SORT_MAP = {
@@ -165,10 +165,6 @@ def add_review(request, book_id):
 
 
 def cart_page(request):
-    next_url = request.GET.get("next")
-    if next_url:
-        request.session["cart_next"] = next_url
-
     if request.user.is_authenticated:
         cart = Order.objects.filter(
             user=request.user,
@@ -234,6 +230,7 @@ def cart_page(request):
 
     return render(request, "cart/cart.html", {"items": items, "discount": discount, "subtotal": subtotal, "total": total})
 
+@require_POST
 def add_book_to_cart(request, book_id):
     quantity=int(request.POST.get("quantity", 1))
     if quantity < 1:
@@ -411,12 +408,7 @@ def delete_book_from_cart(request, book_id):
             if not cart.items.exists():
                 cart.delete()
 
-        next_url = request.POST.get("next") or ""
-        url = reverse("cart")
-        if next_url:
-            url = f"{url}?{urlencode({'next': next_url})}"
-
-        return redirect(url)
+        return redirect("cart")
 
     cart = request.session.get("cart",{})
     if book_id in cart:
@@ -425,12 +417,7 @@ def delete_book_from_cart(request, book_id):
     request.session["cart"] = cart
     request.session.modified = True
 
-    next_url = request.POST.get("next") or ""
-    url = reverse("cart")
-    if next_url:
-        url = f"{url}?{urlencode({'next': next_url})}"
-
-    return redirect(url)
+    return redirect("cart")
 
 
 @require_POST
@@ -1009,20 +996,36 @@ def settings_profile_save(request):
     return redirect(f"{reverse('settings_page')}?tab=profile")
 
 @login_required
+@require_POST
 def settings_email_save(request):
-    email = (request.POST.get("email") or "").strip()
+    email = (request.POST.get("email") or "").strip().lower()
+    privacy_url = f"{reverse('settings_page')}?tab=privacy"
 
     try:
         validate_email(email)
+        if len(email) > 150:
+            raise ValidationError("Email is too long.")
     except ValidationError:
         messages.error(request, "Enter a valid email.")
-        return redirect(f"{reverse('settings_page')}?tab=privacy")
+        return redirect(privacy_url)
 
-    request.user.email = email
-    request.user.save(update_fields=["email"])
+    if email_in_use(email, exclude_user=request.user.pk):
+        messages.error(request, "This email is already registered.")
+        return redirect(privacy_url)
+
+    try:
+        with transaction.atomic():
+            request.user.email = email
+            request.user.username = email
+            request.user.save(update_fields=["email", "username"])
+    except IntegrityError:
+        if not email_in_use(email, exclude_user=request.user.pk):
+            raise
+        messages.error(request, "This email is already registered.")
+        return redirect(privacy_url)
 
     messages.success(request, "Email updated.")
-    return redirect(f"{reverse('settings_page')}?tab=privacy")
+    return redirect(privacy_url)
 
 def settings_password_save(request):
     old_password = request.POST.get("old_password") or ""

@@ -6945,6 +6945,7 @@ button.close {
 
 .thumbnail:hover .thumb-hover,
 .thumbnail:focus .thumb-hover,
+.thumbnail:focus-within .thumb-hover,
 .thumbnail.active .thumb-hover {
   opacity: 1;
 }
@@ -7032,26 +7033,37 @@ button.close {
 .thumb-hover-link {
   width: 40px;
   height: 40px;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
   border: 2px solid rgba(238, 238, 238, 0.4);
+  background-color: transparent;
+  padding: 0;
   cursor: pointer;
   margin-left: 10px;
   margin-right: 10px;
   margin-bottom: 20px;
 }
 
-.thumb-hover-link:hover {
+button.thumb-hover-link {
+  appearance: none;
+}
+
+.thumb-hover-link:hover,
+.thumb-hover-link:focus-visible {
   background-color: #eeeeee;
 }
 
-.thumb-hover-link:hover .thumb-icon {
+.thumb-hover-link:hover .thumb-icon,
+.thumb-hover-link:focus-visible .thumb-icon {
   color: #c59c71;
 }
 
 .thumb-icon {
   font-size: 16px;
   color: white;
-  line-height: 36px;
+  line-height: 1;
 }
 
 .title {
@@ -8169,6 +8181,28 @@ input[type=number]::-webkit-outer-spin-button {
   border-top: 1px solid #D3D3D3;
   margin-top: 10px;
   padding-top: 10px;
+}
+
+.logout-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  text-align: left;
+}
+
+.dropdown-menu .logout-button {
+  padding: 8px 30px;
+  color: #8c8c8c;
+  font-weight: 300;
+}
+
+.dropdown-menu .logout-button:hover,
+.dropdown-menu .logout-button:focus-visible {
+  color: white;
+  background-color: #c59c71;
 }
 
 html, body {

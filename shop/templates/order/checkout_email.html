@@ -25,17 +25,18 @@
                 {% endif %}
 
                 <div class="form-group mb-30">
-                    <label for="username" class="control-label input-label" style="color: #555555">Enter Email</label>
-                    <input id="username" name="username" type="email" placeholder="Enter Email" class="form-control" />
+                    <label for="login_email" class="control-label input-label" style="color: #555555">Enter Email</label>
+                    <input id="login_email" name="email" type="email" autocomplete="username" required placeholder="Enter Email" class="form-control" />
                 </div>
                 <div class="form-group" style="margin-bottom: 10px;">
                     <label for="password" class="control-label input-label" style="color: #555555">Password</label>
                     <input id="password" name="password" type="password" placeholder="Password" class="form-control" />
                 </div>
                 <div class ="mb-30">
-                    <a href="#" style="color:#c59c71">Forgot password?</a>
+                    <a href="{% url 'password_reset' %}" style="color:#c59c71">Forgot password?</a>
                 </div>
 
+                <input type="hidden" name="checkout" value="1">
                 <input type="hidden" name="next" value="{% url 'cart' %}">
 
                 <div class="mb-30">
@@ -68,8 +69,8 @@
                 {% endif %}
 
                 <div class="form-group mb-30">
-                    <label for="username" class="control-label input-label" style="color: #555555">Enter Email</label>
-                    <input name="username" type="email" placeholder="Enter Email" class="form-control" />
+                    <label for="register_email" class="control-label input-label" style="color: #555555">Enter Email</label>
+                    <input id="register_email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="Enter Email" class="form-control" />
                 </div>
 
                 <input type="hidden" name="next" value="{% url 'checkout_address' %}">

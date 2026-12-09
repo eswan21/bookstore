@@ -7,9 +7,6 @@
 <div class="container general-main-wrap">
     <div class="text-center">
         <h3 class="general-login-title">Sign up</h3>
-        <a href="#" class="general-login-icon">
-            <i class="fa fa-facebook-official"></i></a>
-        <p class="general-login-text">or</p>
     </div>
     <form class="general-form" method="post" action="{% url 'signup' %}">
         {% csrf_token %}
@@ -19,10 +16,10 @@
         {% endif %}
 
         <div class="form-group mb-30">
-            <label for="username" class="control-label input-label">Enter Email</label>
-            <input id="username" name="username" type="email" placeholder="Enter Email" class="form-control" />
-            {% if form.username.errors %}
-                <div class="help-block text-danger">{{ form.username.errors.0 }}</div>
+            <label for="email" class="control-label input-label">Enter Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" value="{{ form.email.value|default_if_none:'' }}" placeholder="Enter Email" class="form-control" />
+            {% if form.email.errors %}
+                <div class="help-block text-danger">{{ form.email.errors.0 }}</div>
             {% endif %}
         </div>
         <div class="form-group mb-30">
